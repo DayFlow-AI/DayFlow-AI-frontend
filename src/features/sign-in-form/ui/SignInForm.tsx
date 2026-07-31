@@ -1,5 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import style from "./SignInForm.module.css";
+import FormInput from "../../../shared/ui/form-input";
 
 const SignInForm = () => {
   const {
@@ -10,9 +12,10 @@ const SignInForm = () => {
   const [passwordInputType, setPasswordInputType] =
     useState<string>("password");
   return (
-    <form action="">
-      <input type="text" {...register("email")} />
-      <input
+    <form className={style.signInForm} action="">
+      <FormInput type="text" placeholder="Email" {...register("email")} />
+      <FormInput
+        placeholder="Password"
         type={passwordInputType}
         {...register("password", {
           required: {
@@ -26,7 +29,10 @@ const SignInForm = () => {
           },
         })}
       />
-      <button type="submit">Sign In</button>
+
+      <button type="submit" className={style.signInButton}>
+        Sign In
+      </button>
     </form>
   );
 };

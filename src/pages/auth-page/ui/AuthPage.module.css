@@ -1,0 +1,100 @@
+@keyframes blob-drift {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(100px, -50px);
+    }
+    50% {
+        transform: translate(200px, 80px);
+    }
+    75% {
+        transform: translate(50px, 150px);
+    }
+    100% {
+        transform: translate(-100px, 50px);
+    }
+}
+@keyframes blob-drift-a {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-100px, -100px);
+    }
+    50% {
+        transform: translate(-300px, -80px);
+    }
+    75% {
+        transform: translate(-100px, -150px);
+    }
+    100% {
+        transform: translate(-100px, -50px);
+    }
+}
+
+
+.pageBackground{
+    position: relative;
+width: 100%;
+min-height: 100vh;
+    overflow: hidden;
+    background-image: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
+}
+
+.pageBackground:before{
+content: '';
+    animation: 60s ease-in-out infinite alternate blob-drift;
+    width:70vw;
+    height:70vh;
+    filter: blur(100px);
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, #73009e 0%, transparent 65%);
+
+}
+.pageBackground:after{
+    content: '';
+    animation: 60s ease-in-out infinite alternate blob-drift-a;
+    width:70vw;
+    filter: blur(100px);
+    height:70vh;
+    position: absolute;
+    display: block;
+    top: 30rem;
+    left: 60rem;
+    background: radial-gradient(circle, #73009e 0%, transparent 65%);
+    border: 10px solid #73009e;
+
+}
+.siteNameContainer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100px;
+}
+.siteName{
+    background: linear-gradient(135deg, #6f00bd, #8d00bf);
+    background-clip: text;
+    font-size: 25px;
+    text-align: center;
+    color: white;
+}
+
+.formContainer {
+    backdrop-filter: blur(24px)saturate(180%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 450px;
+    height: 450px;
+    background-color: rgb(19 26 42 / 0.6);
+    box-shadow: 0 1px 3px #0006, 0 20px 60px rgb(143 59 246 / 0.22);
+    border-radius: 5px;
+    margin: 0 auto;
+    position: relative;
+    top: 200px;
+    border: 1px solid rgb(143 59 246 / 0.22);
+}

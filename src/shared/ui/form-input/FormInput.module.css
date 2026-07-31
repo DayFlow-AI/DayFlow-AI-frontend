@@ -1,0 +1,15 @@
+.formInput{
+    width: 85%;
+    height: 35px;
+    border-radius: 10px;
+    border: none;
+    background-color: #1E2739;
+    outline: 2px solid #2B3144;
+   color: white;
+    font-size: 15px;
+    padding: 10px;
+    transition: 0.4s;
+}
+.formInput:focus{
+    outline: 2px solid #6926a5;
+}
