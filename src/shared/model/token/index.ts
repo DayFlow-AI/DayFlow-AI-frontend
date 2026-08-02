@@ -1,1 +1,1 @@
-export type { default } from "./token.ts";
+export type { default } from "./Token.ts";

@@ -4,7 +4,7 @@ import style from "./FormInput.module.css";
 const FormInput = (props: FormInputProps) => {
   return (
     <input
-      className={props.className ? props.className : style.formInput}
+      className={`${style.formInput} ${props.className ?? ""}`}
       {...props}
     />
   );

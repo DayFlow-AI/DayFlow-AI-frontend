@@ -5,4 +5,6 @@ export default interface FormInputProps {
   disabled?: boolean;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   className?: string;
+  ref?: React.Ref<any>;
+  id?: string;
 }
