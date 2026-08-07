@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router";
-import AuthPage from "../../pages/auth-page/ui";
-import ProtectedRouter from "../providers";
+import AuthPage from "@/pages/auth-page";
+import ProtectedRouter from "@/app/routes-provider";
 
 function App() {
   return (

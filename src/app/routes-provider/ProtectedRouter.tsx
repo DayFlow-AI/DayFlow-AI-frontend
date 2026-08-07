@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router";
-import type IToken from "../../shared/model/token";
+import type IToken from "@/shared/model";
 
 const ProtectedRouter = ({ token }: IToken) => {
   console.log(token);

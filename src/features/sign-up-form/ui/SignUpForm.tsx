@@ -1,19 +1,62 @@
-import style from "../../sign-in-form/ui/SignInForm.module.css";
-import FormInput from "../../../shared/ui/form-input";
+import style from "./SignUpForm.module.css";
+import FormInput from "@/shared/ui/form-input";
 import { useForm } from "react-hook-form";
-import type SignUpFormState from "../model";
 
-const SignUpForm = () => {
-  const { register, handleSubmit, setFocus } = useForm<SignUpFormState>();
+import { motion } from "motion/react";
+import { useMutation } from "@tanstack/react-query";
+import registerUser from "@/features/sign-up-form/api/registerUser.ts";
+import type {
+  SignUpFormState,
+  SignUpFormProps,
+} from "@/features/sign-up-form/model";
+
+const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
+  console.log("SignUpForm rendered");
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignUpFormState>({ mode: "onSubmit" });
+  const formAnimation = {
+    transition: { duration: 0.25 },
+    initial: { scale: 0, opacity: 0 },
+    animate: { scale: 1, opacity: 1 },
+    exit: { scale: 0, opacity: 0 },
+  };
+
+  const { mutateAsync, data } = useMutation({
+    mutationFn: registerUser,
+    onMutate: () => {
+      setIsPending(true);
+    },
+    onSuccess: () => {
+      setIsPending(false);
+    },
+    onError: () => {
+      setIsPending(false);
+    },
+  });
 
   return (
-    <form
-      className={style.signInForm}
-      onSubmit={handleSubmit(() => setFocus("username"))}
+    <motion.form
+      variants={formAnimation}
+      animate={formAnimation.animate}
+      initial={formAnimation.initial}
+      transition={formAnimation.transition}
+      className={style.signUpForm}
+      onSubmit={handleSubmit(async (formData) => {
+        try {
+          await mutateAsync(formData);
+          console.log(data);
+        } catch (e) {
+          console.log("error:", e);
+        }
+      })}
     >
       <FormInput
-        type="email"
-
+        type="text"
+        className={errors.username ? style.errorInput : ""}
         placeholder="Username"
         {...register("username", {
           pattern: {
@@ -22,9 +65,10 @@ const SignUpForm = () => {
           },
         })}
       />
+      {errors.username && <div>{errors.username.message}</div>}
       <FormInput
         type="email"
-
+        className={errors.email ? style.errorInput : ""}
         placeholder="Email"
         {...register("email", {
           pattern: {
@@ -36,6 +80,7 @@ const SignUpForm = () => {
       <FormInput
         placeholder="Password"
         type="password"
+        className={errors.password ? style.errorInput : ""}
         {...register("password", {
           required: {
             value: true,
@@ -48,10 +93,10 @@ const SignUpForm = () => {
           },
         })}
       />
-      <button type="submit" className={style.signInButton}>
+      <button type="submit" className={style.signUpButton}>
         Register
       </button>
-    </form>
+    </motion.form>
   );
 };
 

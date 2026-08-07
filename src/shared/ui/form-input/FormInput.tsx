@@ -1,12 +1,8 @@
-import type FormInputProps from "../../model/form-input-props";
+import type FormInputProps from "@/shared/model/form-input-props";
 import style from "./FormInput.module.css";
+import clsx from "clsx";
 
-const FormInput = (props: FormInputProps) => {
-  return (
-    <input
-      className={`${style.formInput} ${props.className ?? ""}`}
-      {...props}
-    />
-  );
+const FormInput = ({ className, ...rest }: FormInputProps) => {
+  return <input className={clsx(style.formInput, className)} {...rest} />;
 };
 export default FormInput;

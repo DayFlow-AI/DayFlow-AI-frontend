@@ -1,25 +1,68 @@
 import { useForm } from "react-hook-form";
 import style from "./SignInForm.module.css";
-import FormInput from "../../../shared/ui/form-input";
-import type SignInFormState from "../model";
+import FormInput from "@/shared/ui/form-input";
 
-const SignInForm = () => {
+import { motion } from "motion/react";
+import type {
+  SignInFormProps,
+  SignInFormState,
+} from "@/features/sign-in-form/model";
+import { useMutation } from "@tanstack/react-query";
+import signIn from "@/features/sign-in-form/api/signIn.ts";
+
+const SignInForm = ({ setIsPending }: SignInFormProps) => {
+  console.log("SignInForm rendered");
+
   const {
     handleSubmit,
-    setFocus,
     formState: { errors },
     register,
-  } = useForm<SignInFormState>();
+  } = useForm<SignInFormState>({ mode: "onSubmit" });
+  const formAnimation = {
+    transition: { duration: 0.25 },
+    initial: { scale: 0, opacity: 0 },
+    animate: { scale: 1, opacity: 1 },
+    exit: { scale: 0, opacity: 0 },
+  };
+  const { mutateAsync } = useMutation({
+    mutationFn: signIn,
+    onMutate: () => {
+      setIsPending(true);
+    },
+    onSuccess: () => {
+      setIsPending(false);
+    },
+    onError: () => {
+      setIsPending(false);
+    },
+  });
+
   return (
-    <form
+    <motion.form
+      variants={formAnimation}
+      initial={formAnimation.initial}
+      animate={formAnimation.animate}
+      exit={formAnimation.exit}
+      transition={formAnimation.transition}
       className={style.signInForm}
-      onSubmit={handleSubmit(() => setFocus("email"))}
+      onSubmit={handleSubmit(async (data) => {
+        try {
+          await mutateAsync(data);
+        } catch (e) {
+          console.log("error:", e);
+        }
+      })}
     >
       <FormInput
         type="email"
+        className={errors.email ? style.errorInput : ""}
+        placeholder={errors.email ? errors.email.message : "Email"}
 
-        placeholder="Email"
         {...register("email", {
+          required: {
+            value: true,
+            message: "this field is required",
+          },
           pattern: {
             value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
             message: "Enter valid email address",
@@ -27,7 +70,8 @@ const SignInForm = () => {
         })}
       />
       <FormInput
-        placeholder="Password"
+        placeholder={errors.password ? errors.password.message : "Password"}
+        className={errors.password ? style.errorInput : ""}
         type="password"
         {...register("password", {
           required: {
@@ -41,19 +85,14 @@ const SignInForm = () => {
           },
         })}
       />
-      <label htmlFor="checkbox" className={style.checkboxLabel}>
-        <span>remember you?</span>
-        <FormInput
-          id="checkbox"
-          type={"checkbox"}
-          className={style.checkboxRemember}
-          {...register("checkbox")}
-        />
-      </label>
-      <button type="submit" className={style.signInButton}>
+      <button
+        disabled={Object.keys(errors).length > 0}
+        type="submit"
+        className={style.signInButton}
+      >
         Sign In
       </button>
-    </form>
+    </motion.form>
   );
 };
 

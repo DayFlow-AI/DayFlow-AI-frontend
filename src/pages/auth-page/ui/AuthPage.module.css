@@ -135,6 +135,7 @@ content: '';
     font-size: 35px;
     text-align: center;
     color: white;
+
 }
 
 .formContainer {
@@ -152,6 +153,7 @@ content: '';
     top: 200px;
     border: 1px solid rgb(143 59 246 / 0.22);
     z-index: 1;
+
 }
 .formContainer:before{
     content: '';
