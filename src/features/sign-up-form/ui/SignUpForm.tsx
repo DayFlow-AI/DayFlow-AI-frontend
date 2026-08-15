@@ -1,37 +1,41 @@
 import style from "./SignUpForm.module.css";
 import FormInput from "@/shared/ui/form-input";
 import { useForm } from "react-hook-form";
-
 import { motion } from "motion/react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import registerUser from "@/features/sign-up-form/api/registerUser.ts";
 import type {
   SignUpFormState,
   SignUpFormProps,
 } from "@/features/sign-up-form/model";
+import { useNavigate } from "react-router";
+
+const formAnimation = {
+  transition: { duration: 0.25 },
+  initial: { scale: 0, opacity: 0 },
+  animate: { scale: 1, opacity: 1 },
+  exit: { scale: 0, opacity: 0 },
+};
 
 const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
-  console.log("SignUpForm rendered");
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<SignUpFormState>({ mode: "onSubmit" });
-  const formAnimation = {
-    transition: { duration: 0.25 },
-    initial: { scale: 0, opacity: 0 },
-    animate: { scale: 1, opacity: 1 },
-    exit: { scale: 0, opacity: 0 },
-  };
+  } = useForm<SignUpFormState>({ mode: "onBlur" });
 
   const { mutateAsync, data } = useMutation({
     mutationFn: registerUser,
     onMutate: () => {
       setIsPending(true);
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       setIsPending(false);
+      await queryClient.invalidateQueries({ queryKey: ["user", "me"] });
+      navigate("/");
     },
     onError: () => {
       setIsPending(false);
@@ -45,6 +49,7 @@ const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
       initial={formAnimation.initial}
       transition={formAnimation.transition}
       className={style.signUpForm}
+
       onSubmit={handleSubmit(async (formData) => {
         try {
           await mutateAsync(formData);
@@ -57,20 +62,27 @@ const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
       <FormInput
         type="text"
         className={errors.username ? style.errorInput : ""}
-        placeholder="Username"
+        placeholder={errors.username ? errors.username.message : "Username"}
         {...register("username", {
+          required: {
+            value: true,
+            message: "Username",
+          },
           pattern: {
             value: /^[a-zA-Z0-9_-]{3,16}$/,
             message: "Enter valid username",
           },
         })}
       />
-      {errors.username && <div>{errors.username.message}</div>}
       <FormInput
         type="email"
         className={errors.email ? style.errorInput : ""}
-        placeholder="Email"
+        placeholder={errors.email ? errors.email.message : "Email"}
         {...register("email", {
+          required: {
+            value: true,
+            message: "Email",
+          },
           pattern: {
             value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
             message: "Enter valid email address",
@@ -78,21 +90,22 @@ const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
         })}
       />
       <FormInput
-        placeholder="Password"
+        placeholder={errors.password ? errors.password.message : "Password"}
         type="password"
         className={errors.password ? style.errorInput : ""}
         {...register("password", {
           required: {
             value: true,
-            message: "this field is required",
+            message: "Password",
           },
           pattern: {
-            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/,
+            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&_]{8,}$/,
             message:
               "must be at least 8 characters and contain uppercase letter",
           },
         })}
       />
+
       <button type="submit" className={style.signUpButton}>
         Register
       </button>

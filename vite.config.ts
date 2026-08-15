@@ -10,4 +10,12 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://172.30.88.250:8000",
+        changeOrigin: true,
+      },
+    },
+  },
 });

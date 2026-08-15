@@ -1,7 +1,10 @@
+
+
+
 .formInput{
     width: 85%;
-    height: 35px;
-    border-radius: 10px;
+    height: 25px;
+    border-radius: 5px;
     border: none;
     background-color: #1E2739;
     outline: 2px solid #2B3144;
@@ -12,4 +15,25 @@
 }
 .formInput:focus{
     outline: 2px solid #6926a5;
+}
+.formInput:-webkit-autofill,
+.formInput:-webkit-autofill:hover,
+.formInput:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #1E2739 inset;
+    -webkit-text-fill-color: white;
+}
+
+@media (min-width: 768px) {
+    .formInput{
+        width: 85%;
+        height: 35px;
+        border-radius: 10px;
+        border: none;
+        background-color: #1E2739;
+        outline: 2px solid #2B3144;
+        color: white;
+        font-size: 15px;
+        padding: 10px;
+        transition: 0.4s;
+    }
 }

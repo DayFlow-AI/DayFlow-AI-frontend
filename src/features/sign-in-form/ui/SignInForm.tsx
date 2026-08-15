@@ -7,33 +7,41 @@ import type {
   SignInFormProps,
   SignInFormState,
 } from "@/features/sign-in-form/model";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import signIn from "@/features/sign-in-form/api/signIn.ts";
+import { useNavigate } from "react-router";
+import type { AxiosError } from "axios";
 
-const SignInForm = ({ setIsPending }: SignInFormProps) => {
-  console.log("SignInForm rendered");
+const formAnimation = {
+  transition: { duration: 0.25 },
+  initial: { scale: 0, opacity: 0 },
+  animate: { scale: 1, opacity: 1 },
+  exit: { scale: 0, opacity: 0 },
+};
 
+const SignInForm = ({ setIsPending, setMessage }: SignInFormProps) => {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const {
     handleSubmit,
     formState: { errors },
     register,
-  } = useForm<SignInFormState>({ mode: "onSubmit" });
-  const formAnimation = {
-    transition: { duration: 0.25 },
-    initial: { scale: 0, opacity: 0 },
-    animate: { scale: 1, opacity: 1 },
-    exit: { scale: 0, opacity: 0 },
-  };
+  } = useForm<SignInFormState>({ mode: "onBlur" });
   const { mutateAsync } = useMutation({
     mutationFn: signIn,
     onMutate: () => {
       setIsPending(true);
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       setIsPending(false);
+      await queryClient.invalidateQueries({ queryKey: ["user", "me"] });
+      navigate("/");
     },
-    onError: () => {
+    onError: (error) => {
       setIsPending(false);
+      const err = (error as AxiosError<{ detail: string }>).response?.data
+        .detail;
+      setMessage(err);
     },
   });
 
@@ -54,14 +62,14 @@ const SignInForm = ({ setIsPending }: SignInFormProps) => {
       })}
     >
       <FormInput
-        type="email"
+        type={"email"}
         className={errors.email ? style.errorInput : ""}
         placeholder={errors.email ? errors.email.message : "Email"}
 
         {...register("email", {
           required: {
             value: true,
-            message: "this field is required",
+            message: "Email",
           },
           pattern: {
             value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
@@ -76,10 +84,10 @@ const SignInForm = ({ setIsPending }: SignInFormProps) => {
         {...register("password", {
           required: {
             value: true,
-            message: "this field is required",
+            message: "Password",
           },
           pattern: {
-            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/,
+            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&_]{8,}$/,
             message:
               "must be at least 8 characters and contain uppercase letter",
           },

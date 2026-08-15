@@ -1,4 +1,4 @@
 export default interface ISignInFormProps {
-  setMessage: (message: string) => void;
+  setMessage: (message: string | undefined) => void;
   setIsPending: (isPending: boolean) => void;
 }

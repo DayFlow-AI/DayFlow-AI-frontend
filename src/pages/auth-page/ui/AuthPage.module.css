@@ -49,123 +49,284 @@
         transform: translate(-100px, 50px);
     }
 }
-.formTabsBackground{
-    position: relative;
-    width: 300px;
-    height: 40px;
-    border: 1px solid #73009e;
-    background-color: rgb(19 26 42 / 0.3);
-    margin-top: 10px;
-    display: flex;
-    justify-content: space-between;
-    border-radius: 5px;
-    button{
-        background-color: transparent;
-        color: white;
-        border:none;
+
+    .formTabsBackground{
+        position: relative;
+        width: 250px;
+        height: 40px;
+        border: 1px solid #73009e;
+        background-color: rgb(19 26 42 / 0.3);
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        border-radius: 5px;
+
+
+
+        button{
+            background-color: transparent;
+            color: white;
+            border:none;
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+    .sliderSignIn,.sliderSignUp{
+        position: absolute;
         width: 50%;
+        height: 100%;
+        background: #73009e;
+        border-radius: 5px;
+        z-index: -1;
+        transition: 0.2s;
+    }
+    .sliderSignIn{
+        top: 0;
+        left: 0;
+    }
+    .sliderSignUp{
+        top: 0;
+        left: 125px;
+    }
+
+    .pageBackground{
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+        background-image: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
+    }
+
+    .pageBackground:before{
+        content: '';
+        animation: 24s ease-in-out infinite alternate blob-drift;
+        width:70vw;
+        height:70vh;
+        filter: blur(100px);
+        position: absolute;
+        display: block;
+        top: 0;
+        left: 0;
+        background: radial-gradient(circle, #93009e 0%, transparent 65%);
+
+
+    }
+    .pageBackground:after{
+        content: '';
+        animation: 24s ease-in-out infinite alternate blob-drift-a;
+        width:70vw;
+        filter: blur(100px);
+        height:70vh;
+        position: absolute;
+        display: block;
+        top: 30rem;
+        left: 60rem;
+        background: radial-gradient(circle, #73009e 0%, transparent 65%);
+        border: 10px solid #73009e;
+
+    }
+    .siteNameContainer{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100px;
+    }
+    .siteName{
+        background: linear-gradient(135deg, #6f00bd, #8d00bf);
+        background-clip: text;
+        font-size: 25px;
+        text-align: center;
+        color: white;
+
+    }
+
+    .formContainer {
+        backdrop-filter: blur(24px)saturate(180%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 370px;
+        width: 370px;
+        background-color: rgb(19 26 42 / 0.6);
+        box-shadow: 0 1px 3px #0006, 0 20px 60px rgb(143 59 246 / 0.22);
+        border-radius: 90px;
+        margin: 0 auto;
+        position: relative;
+        top: 200px;
+        border: 1px solid rgb(143 59 246 / 0.22);
+        z-index: 1;
+
+    }
+    .GoogleButton{
+        width: 85%;
+        height: 15%;
+        margin-bottom: 30px;
+        background-color: transparent;
+        border-radius: 10px;
+        border: 1px solid rgb(143 59 246 / 0.52);
+        color: #6f00bd  ;
+        transition: 0.4s;
+        position: relative;
+    }
+    .GoogleButton:active{
+        background-color: #6f00bd;
+        color: white;
+        .GoogleSVG path{
+            fill: #3c0065;
+        }
+    }
+.GoogleSVG{
+    width: 15px;
+    height: 15px;
+    position: absolute;
+    top: 22%;
+    left: 23%;
+}
+.GoogleSVG path{
+    fill: #54008f;
+}
+
+
+
+@media (min-width: 768px){
+
+
+
+
+    .formContainer {
+        backdrop-filter: blur(24px)saturate(180%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 450px;
+        width: 450px;
+        background-color: rgb(19 26 42 / 0.6);
+        box-shadow: 0 1px 3px #0006, 0 20px 60px rgb(143 59 246 / 0.22);
+        border-radius: 90px;
+        margin: 0 auto;
+        position: relative;
+        top: 200px;
+        border: 1px solid rgb(143 59 246 / 0.22);
+        z-index: 1;
+
+    }
+    .formTabsBackground{
+        position: relative;
+        width: 300px;
+        height: 40px;
+        border: 1px solid #73009e;
+        background-color: rgb(19 26 42 / 0.3);
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        border-radius: 5px;
+
+
+
+        button{
+            background-color: transparent;
+            color: white;
+            border:none;
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+    .sliderSignIn,.sliderSignUp{
+        position: absolute;
+        width: 50%;
+        height: 100%;
+        background: #73009e;
+        border-radius: 5px;
+        z-index: -1;
+        transition: 0.2s;
+    }
+    .sliderSignIn{
+        top: 0;
+        left: 0;
+    }
+    .sliderSignUp{
+        top: 0;
+        left: 150px;
+    }
+
+    .pageBackground{
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+        background-image: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
+    }
+
+
+    .siteNameContainer{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100px;
+    }
+    .siteName{
+        background: linear-gradient(135deg, #6f00bd, #8d00bf);
+        background-clip: text;
+        font-size: 35px;
+        text-align: center;
+        color: white;
+
+    }
+
+
+    .formContainer:before{
+        content: '';
+        animation: 24s ease-in-out infinite alternate blob-drift-b;
+        width:70vw;
+        height:70vh;
+        filter: blur(100px);
+        position: absolute;
+        display: block;
+        top: 10rem;
+        right: 30rem;
+        background: radial-gradient(circle, #6157bd 0%, transparent 65%);
+
+
+    }
+    .GoogleButton{
+        width: 85%;
+        height: 15%;
+        margin-bottom: 50px;
+        background-color: transparent;
+        border-radius: 10px;
+        border: 1px solid rgb(143 59 246 / 0.52);
+        color: #6f00bd  ;
+        transition: 0.4s;
+        position: relative;
+        font-size: 15px;
         display: flex;
         align-items: center;
         justify-content: center;
+
     }
-}
-.sliderSignIn,.sliderSignUp{
-    position: absolute;
-    width: 50%;
-    height: 100%;
-    background: #73009e;
-    border-radius: 5px;
-    z-index: -1;
-    transition: 0.2s;
-}
-.sliderSignIn{
-    top: 0;
-    left: 0;
-}
-.sliderSignUp{
-    top: 0;
-    left: 150px;
-}
-
-.pageBackground{
-    position: relative;
-width: 100%;
-min-height: 100vh;
-    overflow: hidden;
-    background-image: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
-}
-
-.pageBackground:before{
-content: '';
-    animation: 24s ease-in-out infinite alternate blob-drift;
-    width:70vw;
-    height:70vh;
-    filter: blur(100px);
-    position: absolute;
-    display: block;
-    top: 0;
-    left: 0;
-    background: radial-gradient(circle, #93009e 0%, transparent 65%);
+    .GoogleButton:hover{
+        background-color: #6f00bd;
+        color: white;
+        .GoogleSVG path{
+            fill: #3c0065;
+        }
+    }
+    .GoogleSVG{
+        width: 25px;
+        height: 25px;
+        position: absolute;
+        top: 10%;
+        left: 25%;
+    }
+    .GoogleSVG path{
+        fill: #54008f;
+    }
 
 
 }
-.pageBackground:after{
-    content: '';
-    animation: 24s ease-in-out infinite alternate blob-drift-a;
-    width:70vw;
-    filter: blur(100px);
-    height:70vh;
-    position: absolute;
-    display: block;
-    top: 30rem;
-    left: 60rem;
-    background: radial-gradient(circle, #73009e 0%, transparent 65%);
-    border: 10px solid #73009e;
-
-}
-.siteNameContainer{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100px;
-}
-.siteName{
-    background: linear-gradient(135deg, #6f00bd, #8d00bf);
-    background-clip: text;
-    font-size: 35px;
-    text-align: center;
-    color: white;
-
-}
-
-.formContainer {
-    backdrop-filter: blur(24px)saturate(180%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 450px;
-    height: 450px;
-    background-color: rgb(19 26 42 / 0.6);
-    box-shadow: 0 1px 3px #0006, 0 20px 60px rgb(143 59 246 / 0.22);
-    border-radius: 90px;
-    margin: 0 auto;
-    position: relative;
-    top: 200px;
-    border: 1px solid rgb(143 59 246 / 0.22);
-    z-index: 1;
-
-}
-.formContainer:before{
-    content: '';
-    animation: 24s ease-in-out infinite alternate blob-drift-b;
-    width:70vw;
-    height:70vh;
-    filter: blur(100px);
-    position: absolute;
-    display: block;
-    top: 10rem;
-    right: 30rem;
-    background: radial-gradient(circle, #6157bd 0%, transparent 65%);
 
 
-}
