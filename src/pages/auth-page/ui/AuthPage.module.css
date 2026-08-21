@@ -49,11 +49,27 @@
         transform: translate(-100px, 50px);
     }
 }
+.UpperSection{
+    width: 100%;
+    height: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.LowerSection{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 
     .formTabsBackground{
         position: relative;
         width: 250px;
-        height: 40px;
+        height: 30px;
         border: 1px solid #73009e;
         background-color: rgb(19 26 42 / 0.3);
         margin-top: 10px;
@@ -132,6 +148,9 @@
         flex-direction: column;
         justify-content: center;
         height: 100px;
+        overflow-y: hidden;
+        position: relative;
+
     }
     .siteName{
         background: linear-gradient(135deg, #6f00bd, #8d00bf);
@@ -147,6 +166,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         height: 370px;
         width: 370px;
         background-color: rgb(19 26 42 / 0.6);
@@ -155,17 +175,17 @@
         margin: 0 auto;
         position: relative;
         top: 200px;
-        border: 1px solid rgb(143 59 246 / 0.22);
+        border: 1px solid var(--border-color);
         z-index: 1;
 
     }
     .GoogleButton{
-        width: 85%;
+        width: 70%;
         height: 15%;
         margin-bottom: 30px;
         background-color: transparent;
         border-radius: 10px;
-        border: 1px solid rgb(143 59 246 / 0.52);
+        border: 1px solid var(--border-color);
         color: #6f00bd  ;
         transition: 0.4s;
         position: relative;
@@ -181,8 +201,8 @@
     width: 15px;
     height: 15px;
     position: absolute;
-    top: 22%;
-    left: 23%;
+    top: 28%;
+    left: 20%;
 }
 .GoogleSVG path{
     fill: #54008f;
@@ -208,15 +228,32 @@
         margin: 0 auto;
         position: relative;
         top: 200px;
-        border: 1px solid rgb(143 59 246 / 0.22);
+        border: 1px solid var(--border-color);
         z-index: 1;
 
     }
+    .UpperSection{
+        width: 100%;
+        height: 20%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .LowerSection{
+        width: 100%;
+        height: 80%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
     .formTabsBackground{
         position: relative;
         width: 300px;
         height: 40px;
-        border: 1px solid #73009e;
+        border: 1px solid var(--border-color);
         background-color: rgb(19 26 42 / 0.3);
         margin-top: 10px;
         display: flex;
@@ -258,7 +295,7 @@
         width: 100%;
         min-height: 100vh;
         overflow: hidden;
-        background-image: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
+        background-image: var(--background-primary);
     }
 
 
@@ -298,7 +335,7 @@
         margin-bottom: 50px;
         background-color: transparent;
         border-radius: 10px;
-        border: 1px solid rgb(143 59 246 / 0.52);
+        border: 1px solid var(--border-color);
         color: #6f00bd  ;
         transition: 0.4s;
         position: relative;
@@ -306,6 +343,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        cursor: pointer;
 
     }
     .GoogleButton:hover{
@@ -319,7 +357,7 @@
         width: 25px;
         height: 25px;
         position: absolute;
-        top: 10%;
+        top: 15%;
         left: 25%;
     }
     .GoogleSVG path{

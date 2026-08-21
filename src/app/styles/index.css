@@ -19,4 +19,7 @@ body {
 
 :root {
   --bg: #151517;
+  --border-color:rgb(143 59 246 / 0.22);
+  --background-primary: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
+  --background-secondary: linear-gradient(to top, rgb(26 6 44), rgb(23 6 30 / 0.5));
 }
