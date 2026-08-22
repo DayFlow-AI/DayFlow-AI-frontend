@@ -1,4 +1,4 @@
-import style from "@/pages/auth-page/ui/AuthPage.module.css";
+import style from "./AnimatedTitle.module.css";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 

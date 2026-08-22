@@ -14,11 +14,10 @@ const AuthPage = () => {
   const [mode, setMode] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [message, setMessage] = useState<string | undefined>("");
+  const [poolStatus, setPoolStatus] = useState<boolean>(false);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  console.log("AuthPage render");
-
   useEffect(() => {
     let msg: any;
     if (message) {
@@ -41,17 +40,28 @@ const AuthPage = () => {
     params.append("prompt", "consent");
     window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
   };
+  useEffect(() => {
+    if (!poolStatus) return;
+    const timeOut = setInterval(async () => {
+      await queryClient
+        .invalidateQueries({ queryKey: ["user", "me"] })
+        .then(() => {
+          const status = queryClient.getQueryState(["user", "me"]);
+          if (status?.status === "success") {
+            setPoolStatus(false);
+            navigate("/", { replace: true });
+            return;
+          }
+        });
+    }, 2000);
+    return () => clearInterval(timeOut);
+  }, [poolStatus]);
 
   const mutation = useMutation({
-    mutationKey: ["user", "me"],
+    mutationKey: ["oauth", "google"],
     mutationFn: (code: string | null) => getGoogleData(code),
     onSuccess: async () => {
-      try {
-        await queryClient.invalidateQueries({ queryKey: ["user", "me"] });
-        navigate("/");
-      } catch (e) {
-        console.error(e);
-      }
+      setPoolStatus(true);
     },
     onError: () => {
       navigate("/auth");
@@ -61,6 +71,7 @@ const AuthPage = () => {
   useEffect(() => {
     const sendCode = async () => {
       if (searchParams.has("code")) {
+        navigate(location.pathname, { replace: true });
         const code = searchParams.get("code");
         await mutation.mutateAsync(code);
       }

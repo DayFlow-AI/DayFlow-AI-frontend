@@ -151,15 +151,9 @@
         overflow-y: hidden;
         position: relative;
 
-    }
-    .siteName{
-        background: linear-gradient(135deg, #6f00bd, #8d00bf);
-        background-clip: text;
-        font-size: 25px;
-        text-align: center;
-        color: white;
 
     }
+
 
     .formContainer {
         backdrop-filter: blur(24px)saturate(180%);
@@ -304,15 +298,9 @@
         flex-direction: column;
         justify-content: center;
         height: 100px;
-    }
-    .siteName{
-        background: linear-gradient(135deg, #6f00bd, #8d00bf);
-        background-clip: text;
-        font-size: 35px;
-        text-align: center;
-        color: white;
 
     }
+
 
 
     .formContainer:before{

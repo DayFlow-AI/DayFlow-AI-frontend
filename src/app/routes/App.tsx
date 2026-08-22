@@ -22,8 +22,9 @@ function App() {
         element={
           <ProtectedRouter username={data?.username} email={data?.email} />
         }
-      ></Route>
-      <Route path={"/"} element={<MainPage />} />
+      >
+        <Route path={"/"} element={<MainPage />} />
+      </Route>
       <Route path={"/auth"} element={<AuthPage />} />
       <Route path={"/auth/google"} element={<AuthPage />} />
     </Routes>
