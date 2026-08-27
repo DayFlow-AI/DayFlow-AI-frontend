@@ -2,6 +2,9 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Ysabeau Infant", sans-serif;
+  font-weight: 600;
+
 }
 html {
   height: 100%;
@@ -12,8 +15,6 @@ html {
 }
 body {
   min-height: 100%;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 600;
 
 }
 
@@ -22,4 +23,13 @@ body {
   --border-color:rgb(143 59 246 / 0.22);
   --background-primary: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
   --background-secondary: linear-gradient(to top, rgb(26 6 44), rgb(23 6 30 / 0.5));
+  --background-main-page: #0d1117;
+  --border-main-page: 1px solid rgb(245 222 179 / 0.1);
+  --main-page-text-color:wheat;
+}
+.PageContainer{
+  padding: 0 15px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1160px;
 }

@@ -1,5 +1,27 @@
 .mainPage{
     width: 100%;
     height: 100vh;
-    background-image: var(--background-secondary);
+    background:
+            linear-gradient(rgb(255 255 255 / 0.01) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+
+            #0d1117;
+
+    background-size:
+            48px 48px,
+            48px 48px,
+            auto,
+            auto;
+    display: flex;
+    flex-direction: row;
+}
+.mainSection{
+    width: 100%;
+    color: wheat;
+    text-align: center;
+}
+.greetingContainer{
+    margin: 10px auto;
+    width: fit-content;
+    height: fit-content;
 }

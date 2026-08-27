@@ -10,7 +10,7 @@
     color: white;
     width: fit-content ;
     height: fit-content;
-    background-color: rgb(39 13 69 / 0.4);
+    background-color: var(--background-main-page);
     backdrop-filter: blur(24px)saturate(180%);
     border-radius: 10px;
     margin-top: 5px;

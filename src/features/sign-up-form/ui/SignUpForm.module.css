@@ -1,7 +1,6 @@
 .signUpForm {
-    margin-top: 30px;
     width: 100%;
-    height: 100%;
+    height: 188px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -39,7 +38,7 @@ input.errorInput:focus {
     .signUpForm {
         margin-top: 30px;
         width: 100%;
-            height: 90%;
+            height:235px;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;

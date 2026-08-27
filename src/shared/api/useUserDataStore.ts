@@ -11,7 +11,7 @@ interface Actions {
 
 interface IAuthorizeState extends State, Actions {}
 
-const userDataStore = create<IAuthorizeState>()(
+const useUserDataStore = create<IAuthorizeState>()(
   persist(
     (set) => ({
       email: "",
@@ -24,4 +24,4 @@ const userDataStore = create<IAuthorizeState>()(
   ),
 );
 
-export default userDataStore;
+export default useUserDataStore;

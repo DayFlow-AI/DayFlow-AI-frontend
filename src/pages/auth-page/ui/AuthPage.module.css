@@ -87,6 +87,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+
         }
     }
     .sliderSignIn,.sliderSignUp{
@@ -112,7 +113,21 @@
         width: 100%;
         min-height: 100vh;
         overflow: hidden;
-        background-image: linear-gradient(to top, rgba(10, 5, 40, 10), rgba(10, 30, 50, 0));
+        background:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                radial-gradient(
+                        circle at 50% 50%,
+                        rgba(90, 45, 160, 0.65),
+                        transparent 65%
+                ),
+                #0d1117;
+
+        background-size:
+                48px 48px,
+                48px 48px,
+                auto,
+                auto;
     }
 
     .pageBackground:before{
@@ -151,7 +166,6 @@
         overflow-y: hidden;
         position: relative;
 
-
     }
 
 
@@ -172,13 +186,14 @@
         border: 1px solid var(--border-color);
         z-index: 1;
 
+
     }
     .GoogleButton{
-        width: 70%;
-        height: 15%;
-        margin-bottom: 30px;
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
         background-color: transparent;
-        border-radius: 10px;
+        border-radius: 100%;
         border: 1px solid var(--border-color);
         color: #6f00bd  ;
         transition: 0.4s;
@@ -192,11 +207,11 @@
         }
     }
 .GoogleSVG{
-    width: 15px;
-    height: 15px;
+    width: 20px;
+    height: 20px;
     position: absolute;
-    top: 28%;
-    left: 20%;
+    top: 25%;
+    left: 30%;
 }
 .GoogleSVG path{
     fill: #54008f;
@@ -289,8 +304,23 @@
         width: 100%;
         min-height: 100vh;
         overflow: hidden;
-        background-image: var(--background-primary);
+        background:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                radial-gradient(
+                        circle at 50% 50%,
+                        rgba(90, 45, 160, 0.65),
+                        transparent 65%
+                ),
+                #0d1117;
+
+        background-size:
+                48px 48px,
+                48px 48px,
+                auto,
+                auto;
     }
+
 
 
     .siteNameContainer{
@@ -318,11 +348,11 @@
 
     }
     .GoogleButton{
-        width: 85%;
-        height: 15%;
-        margin-bottom: 50px;
+        width: 50px;
+        height: 50px;
+        margin-bottom: 40px;
         background-color: transparent;
-        border-radius: 10px;
+        border-radius: 100%;
         border: 1px solid var(--border-color);
         color: #6f00bd  ;
         transition: 0.4s;
@@ -345,7 +375,7 @@
         width: 25px;
         height: 25px;
         position: absolute;
-        top: 15%;
+        top: 22%;
         left: 25%;
     }
     .GoogleSVG path{

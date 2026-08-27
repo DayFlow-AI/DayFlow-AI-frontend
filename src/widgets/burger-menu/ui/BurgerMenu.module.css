@@ -3,17 +3,24 @@
     border-radius: 50%;
     width: 50px;
     height: 50px;
-    background-color: rgb(32 19 42 / 0.6);
-    border: 1px solid var(--border-color);
+    background-color: var(--background-main-page);
+    border: var(--border-main-page);
     cursor: pointer;
     transition: 0.2s;
     margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
 }
 .burgerMenuOpenButton svg path{
-    stroke: rgb(143 59 246 / 0.3);
+    stroke: wheat;
 }
 .burgerMenuOpenButton:hover{
-    background-color: rgb(32 19 42 / 0.8);
+    background-color: rgb(25 25 25 / 0.4    );
 }
 .burgerMenuOpenButtonSVG{
     width: 40px;
@@ -22,13 +29,29 @@
 .burgerMenuActive{
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
     height: 100vh;
-    width: 350px ;
+    width: 350px;
     border-radius: 0 10px 10px 0;
-    background-color: rgb(32 19 42 / 0.6);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(24px)saturate(180%);
+    background-color: var(--background-main-page);
+    border: var(--border-main-page);
+    backdrop-filter: blur(24px) saturate(180%);
+    z-index: 2;
+    color: var(--main-page-text-color);
+}
+.fallBack{
+    position: fixed;
+    top: 0;
+    left: 350px;
+    z-index: 2;
+    right: 0;
+    height: 100vh;
+    backdrop-filter: blur(5px);
+
 }
 .burgerMenuList{
     list-style: none;
@@ -36,8 +59,8 @@
 .burgerMenuItem{
     width: 350px;
     height: 60px;
-    background-color: rgb(59 26 94 / 0.6);
-    border: 1px solid var(--border-color);
+    background-color: rgba(245 222 179 / 0.2 );
+    border: var(--border-main-page);
     font-size: 25px;
     display: flex;
     align-items: center;
@@ -45,7 +68,7 @@
     transition: 0.2s;
 }
 .burgerMenuItem:hover{
-    background-color: rgba(143 59 246 / 0.32);
+    background-color: rgba(245 222 179 / 0.5 );
 }
 .burgerMenuCloseButton{
     width: 50px;
@@ -62,10 +85,53 @@
 .burgerMenuCloseButtonSVG{
     width: 30px;
     height: 30px;
-    stroke: rgb(143 59 246 / 0.22);
-    fill: rgb(143 59 246 / 0.3);
+    stroke: var(--background-main-page);
+    fill: wheat;
 }
 .burgerMenuLink{
     text-decoration:none;
     color: white;
+}
+.profileSVG{
+    width:50px;
+    height:50px;
+
+}
+.profileButton{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+.profileButton:before{
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 123px;
+    width: 100px;
+    height: 5px;
+    background: wheat;
+    border-radius: 60% 40% 50% 50% / 55% 45% 55% 45%;
+    box-shadow:
+            -6px -3px 0 -3px wheat,
+            7px -5px 0 -3.5px wheat,
+            -4px 4px 0 -3.6px wheat,
+            5px 5px 0 -3.7px wheat,
+            2px -7px 0 -3.8px wheat,
+            -8px 1px 0 -3.9px wheat;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.profileButton:hover::before{
+    opacity: 1;
+    transform: scale(1);
+}
+.profileOpenButton{
+    background-color: transparent;
+    border: none;
+    font-size: 25px;
+    color: var(--main-page-text-color);
+    cursor: pointer;
 }
