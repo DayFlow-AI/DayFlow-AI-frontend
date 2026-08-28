@@ -9,12 +9,14 @@ import { useNavigate, useSearchParams } from "react-router";
 import getGoogleData from "@/pages/auth-page/api/getGoogleData.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import AnimatedTitle from "@/shared/ui/animated-title";
+import { useUserDataStore } from "@/shared/api";
 
 const AuthPage = () => {
   const [mode, setMode] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [message, setMessage] = useState<string | undefined>("");
   const [poolStatus, setPoolStatus] = useState<boolean>(false);
+  const setGoogle = useUserDataStore((state) => state.setGoogleAuthorized);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -42,6 +44,7 @@ const AuthPage = () => {
   };
   useEffect(() => {
     if (!poolStatus) return;
+    setGoogle(true);
     setMessage("Redirecting...");
     const timeOut = setInterval(async () => {
       await queryClient

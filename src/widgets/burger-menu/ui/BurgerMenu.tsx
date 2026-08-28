@@ -2,11 +2,12 @@ import { NavLink } from "react-router";
 import style from "./BurgerMenu.module.css";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import ProfileSection from "@/widgets/burger-menu/ui/ProfileSection.tsx";
 
 const BurgerMenu = () => {
   const [show, setShow] = useState(false);
   const [profile, setProfile] = useState<boolean>(false);
-
+  console.log("burgerMenu");
   return (
     <>
       <AnimatePresence mode={"wait"}>
@@ -23,7 +24,10 @@ const BurgerMenu = () => {
               <ul className={style.burgerMenuList}>
                 <button
                   className={style.burgerMenuCloseButton}
-                  onClick={() => setShow(false)}
+                  onClick={() => {
+                    setShow(false);
+                    setProfile(false);
+                  }}
                 >
                   <svg
                     className={style.burgerMenuCloseButtonSVG}
@@ -42,7 +46,9 @@ const BurgerMenu = () => {
                   </NavLink>
                 </li>
               </ul>
-
+              <AnimatePresence mode={"wait"}>
+                {profile && <ProfileSection />}
+              </AnimatePresence>
               <div className={style.profileButton}>
                 <svg
                   className={style.profileSVG}

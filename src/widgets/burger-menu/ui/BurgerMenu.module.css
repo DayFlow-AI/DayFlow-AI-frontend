@@ -104,6 +104,19 @@
     font-size: 25px;
     margin-bottom: 10px;
 }
+.profileSectionButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 35px;
+    padding: 5px;
+    background-color: var(--background-main-page);
+    color: var(--main-page-text-color);
+    border: var(--border-main-page);
+    border-radius: 10px;
+    cursor: pointer;
+}
 .profileButton:before{
     content: "";
     position: absolute;
@@ -134,4 +147,34 @@
     font-size: 25px;
     color: var(--main-page-text-color);
     cursor: pointer;
+}
+.profileWindow{
+    width: 340px;
+    height: 250px;
+    border-radius: 10px;
+    border: var(--border-main-page);
+    z-index: 3;
+    position: absolute;
+    bottom: 100px;
+    background-color:rgba( 245 222 179 / 0.1 );
+    padding: 10px;
+}
+.profileSectionInput{
+    background-color: transparent;
+
+}
+.profileSectionInput:focus{
+    outline: 1px solid wheat ;
+}
+.profileSectionForm{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.profileSectionButtonBlock{
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
