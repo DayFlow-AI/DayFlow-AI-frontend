@@ -9,6 +9,7 @@ import type {
   SignUpFormProps,
 } from "@/features/sign-up-form/model";
 import { useNavigate } from "react-router";
+import { useUserDataStore } from "@/shared/api";
 
 const formAnimation = {
   transition: { duration: 0.25 },
@@ -20,7 +21,7 @@ const formAnimation = {
 const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-
+  const setGoogle = useUserDataStore((state) => state.setGoogleAuthorized);
   const {
     register,
     handleSubmit,
@@ -34,6 +35,7 @@ const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
     },
     onSuccess: async () => {
       setIsPending(false);
+      setGoogle(false);
       await queryClient.invalidateQueries({ queryKey: ["user", "me"] });
       navigate("/");
     },
@@ -66,7 +68,7 @@ const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
         {...register("username", {
           required: {
             value: true,
-            message: "Username",
+            message: "Username is required",
           },
           pattern: {
             value: /^[a-zA-Z0-9_-]{3,16}$/,
@@ -99,7 +101,7 @@ const SignUpForm = ({ setIsPending }: SignUpFormProps) => {
             message: "Password",
           },
           pattern: {
-            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&_]{8,}$/,
+            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
             message:
               "must be at least 8 characters and contain uppercase letter",
           },

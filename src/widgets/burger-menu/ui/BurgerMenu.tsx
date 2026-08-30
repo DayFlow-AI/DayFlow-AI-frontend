@@ -1,18 +1,39 @@
 import { NavLink } from "react-router";
 import style from "./BurgerMenu.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import ProfileSection from "@/widgets/burger-menu/ui/ProfileSection.tsx";
+import { BurgerCloseSvg, BurgerOpenSvg, ProfileSvg } from "@/shared/ui/svg";
+import Message from "@/shared/ui/message";
 
 const BurgerMenu = () => {
   const [show, setShow] = useState(false);
   const [profile, setProfile] = useState<boolean>(false);
+  const [message, setMessage] = useState<string | undefined>("");
   console.log("burgerMenu");
+
+  useEffect(() => {
+    let msg: any;
+    if (message) {
+      msg = setTimeout(() => {
+        setMessage(undefined);
+      }, 2000);
+    }
+    return () => {
+      clearTimeout(msg);
+    };
+  }, [message]);
+
   return (
     <>
       <AnimatePresence mode={"wait"}>
         {show ? (
           <>
+            {message && (
+              <AnimatePresence>
+                <Message message={message} />
+              </AnimatePresence>
+            )}
             <motion.section
               key={"activeBurgerMenu"}
               initial={{ x: -400 }}
@@ -29,16 +50,7 @@ const BurgerMenu = () => {
                     setProfile(false);
                   }}
                 >
-                  <svg
-                    className={style.burgerMenuCloseButtonSVG}
-                    fill="#000000"
-                    width="800px"
-                    height="800px"
-                    viewBox="0 0 32 32"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M18.8,16l5.5-5.5c0.8-0.8,0.8-2,0-2.8l0,0C24,7.3,23.5,7,23,7c-0.5,0-1,0.2-1.4,0.6L16,13.2l-5.5-5.5  c-0.8-0.8-2.1-0.8-2.8,0C7.3,8,7,8.5,7,9.1s0.2,1,0.6,1.4l5.5,5.5l-5.5,5.5C7.3,21.9,7,22.4,7,23c0,0.5,0.2,1,0.6,1.4  C8,24.8,8.5,25,9,25c0.5,0,1-0.2,1.4-0.6l5.5-5.5l5.5,5.5c0.8,0.8,2.1,0.8,2.8,0c0.8-0.8,0.8-2.1,0-2.8L18.8,16z" />
-                  </svg>
+                  <BurgerCloseSvg className={style.burgerMenuCloseButtonSVG} />
                 </button>
                 <li className={style.burgerMenuItem}>
                   <NavLink className={style.burgerMenuLink} to={"#"}>
@@ -47,24 +59,10 @@ const BurgerMenu = () => {
                 </li>
               </ul>
               <AnimatePresence mode={"wait"}>
-                {profile && <ProfileSection />}
+                {profile && <ProfileSection setMessage={setMessage} />}
               </AnimatePresence>
               <div className={style.profileButton}>
-                <svg
-                  className={style.profileSVG}
-                  width="800px"
-                  height="800px"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g clipPath="url(#clip0_15_82)">
-                    <path
-                      d="M14.3365 12.3466L14.0765 11.9195C13.9082 12.022 13.8158 12.2137 13.8405 12.4092C13.8651 12.6046 14.0022 12.7674 14.1907 12.8249L14.3365 12.3466ZM9.6634 12.3466L9.80923 12.8249C9.99769 12.7674 10.1348 12.6046 10.1595 12.4092C10.1841 12.2137 10.0917 12.022 9.92339 11.9195L9.6634 12.3466ZM4.06161 19.002L3.56544 18.9402L4.06161 19.002ZM19.9383 19.002L20.4345 18.9402L19.9383 19.002ZM16 8.5C16 9.94799 15.2309 11.2168 14.0765 11.9195L14.5965 12.7737C16.0365 11.8971 17 10.3113 17 8.5H16ZM12 4.5C14.2091 4.5 16 6.29086 16 8.5H17C17 5.73858 14.7614 3.5 12 3.5V4.5ZM7.99996 8.5C7.99996 6.29086 9.79082 4.5 12 4.5V3.5C9.23854 3.5 6.99996 5.73858 6.99996 8.5H7.99996ZM9.92339 11.9195C8.76904 11.2168 7.99996 9.948 7.99996 8.5H6.99996C6.99996 10.3113 7.96342 11.8971 9.40342 12.7737L9.92339 11.9195ZM9.51758 11.8683C6.36083 12.8309 3.98356 15.5804 3.56544 18.9402L4.55778 19.0637C4.92638 16.1018 7.02381 13.6742 9.80923 12.8249L9.51758 11.8683ZM3.56544 18.9402C3.45493 19.8282 4.19055 20.5 4.99996 20.5V19.5C4.70481 19.5 4.53188 19.2719 4.55778 19.0637L3.56544 18.9402ZM4.99996 20.5H19V19.5H4.99996V20.5ZM19 20.5C19.8094 20.5 20.545 19.8282 20.4345 18.9402L19.4421 19.0637C19.468 19.2719 19.2951 19.5 19 19.5V20.5ZM20.4345 18.9402C20.0164 15.5804 17.6391 12.8309 14.4823 11.8683L14.1907 12.8249C16.9761 13.6742 19.0735 16.1018 19.4421 19.0637L20.4345 18.9402Z"
-                      fill="wheat"
-                    />
-                  </g>
-                </svg>
+                <ProfileSvg className={style.profileSVG} />
                 <button
                   onClick={() => setProfile((prev) => !prev)}
                   className={style.profileOpenButton}
@@ -84,33 +82,7 @@ const BurgerMenu = () => {
             className={style.burgerMenuOpenButton}
             onClick={() => setShow(true)}
           >
-            <svg
-              className={style.burgerMenuOpenButtonSVG}
-              width="800px"
-              height="800px"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M4 18L20 18"
-                stroke="#000000"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M4 12L20 12"
-                stroke="#000000"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M4 6L20 6"
-                stroke="#000000"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            <BurgerOpenSvg className={style.burgerMenuOpenButtonSVG} />
           </motion.button>
         )}
       </AnimatePresence>

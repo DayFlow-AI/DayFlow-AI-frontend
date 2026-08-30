@@ -1,4 +1,4 @@
 export default interface SignInFormState {
-  email: string;
+  login: string;
   password: string;
 }

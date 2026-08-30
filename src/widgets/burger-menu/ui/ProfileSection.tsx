@@ -6,11 +6,16 @@ import { useState } from "react";
 import FormInput from "@/shared/ui/form-input";
 import { useForm } from "react-hook-form";
 import type FormState from "@/widgets/burger-menu/model/formState.ts";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import changePassword from "@/widgets/burger-menu/api/changePassword.ts";
+import type ProfileSectionProps from "@/widgets/burger-menu/model/profileSectionProps.ts";
+import type ChangePasswordResponse from "@/widgets/burger-menu/model/changePasswordResponse.ts";
+import type ChangePasswordError from "@/widgets/burger-menu/model/changePasswordError.ts";
+import type { AxiosError } from "axios";
 
-const ProfileSection = () => {
+const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
   const [change, setChange] = useState(false);
+  const queryClinet = useQueryClient();
   const { username, email, isGoogle } = useUserDataStore(
     useShallow((state) => ({
       username: state.userName,
@@ -20,20 +25,34 @@ const ProfileSection = () => {
   );
   const {
     register,
+    reset,
     handleSubmit,
     formState: { errors },
   } = useForm<FormState>({ mode: "onBlur" });
-  const { mutateAsync } = useMutation({
+
+  const { mutateAsync } = useMutation<
+    ChangePasswordResponse,
+    AxiosError<ChangePasswordError>,
+    FormState
+  >({
     mutationKey: ["change", "password"],
     mutationFn: ({ current_password, new_password }: FormState) =>
       changePassword(current_password, new_password),
+    onError: (Error) => {
+      setMessage(Error.response?.data.detail);
+      reset();
+    },
+    onSuccess: async (response) => {
+      setMessage(response?.detail);
+      await queryClinet.invalidateQueries({ queryKey: ["user", "me"] });
+      reset();
+      setChange(false);
+    },
   });
 
   const sendForm = async (data: FormState) => {
     await mutateAsync(data);
   };
-
-  console.log("profile");
   return (
     <motion.div
       initial={{ translateY: 350, scale: 0 }}
@@ -48,7 +67,7 @@ const ProfileSection = () => {
       <h2>{username}</h2>
       <h2>{email}</h2>
       <AnimatePresence mode={"popLayout"}>
-        {isGoogle && !change && (
+        {!isGoogle && !change && (
           <motion.button
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -78,7 +97,12 @@ const ProfileSection = () => {
                   : "enter current password"
               }
               className={style.profileSectionInput}
-              {...register("current_password")}
+              {...register("current_password", {
+                required: {
+                  value: true,
+                  message: "this field is required",
+                },
+              })}
             />
             <FormInput
               placeholder={
@@ -87,6 +111,17 @@ const ProfileSection = () => {
                   : "enter new password"
               }
               className={style.profileSectionInput}
+              {...register("new_password", {
+                required: {
+                  value: true,
+                  message: "this field is required",
+                },
+                pattern: {
+                  value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
+                  message:
+                    "must be at least 8 characters and contain uppercase letter",
+                },
+              })}
             />
             <div className={style.profileSectionButtonBlock}>
               <button className={style.profileSectionButton}>submit</button>

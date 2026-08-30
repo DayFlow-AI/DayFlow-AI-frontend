@@ -4,7 +4,7 @@ import baseUrl from "@/shared/api";
 const signIn = async (data: SignInFormState) => {
   return await baseUrl
     .post("/api/user/login", {
-      login: data.email,
+      login: data.login,
       password: data.password,
     })
     .then((res) => res.data);

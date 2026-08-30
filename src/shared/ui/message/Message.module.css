@@ -13,4 +13,5 @@
     top: 40%;
     left: 40%;
     transform: translateX(-50%);
+    z-index: 10;
 }

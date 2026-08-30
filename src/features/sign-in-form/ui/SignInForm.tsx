@@ -11,6 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import signIn from "@/features/sign-in-form/api/signIn.ts";
 import { useNavigate } from "react-router";
 import type { AxiosError } from "axios";
+import { useUserDataStore } from "@/shared/api";
 
 const formAnimation = {
   transition: { duration: 0.25 },
@@ -22,6 +23,7 @@ const formAnimation = {
 const SignInForm = ({ setIsPending, setMessage }: SignInFormProps) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const setGoogle = useUserDataStore((state) => state.setGoogleAuthorized);
   const {
     handleSubmit,
     formState: { errors },
@@ -34,6 +36,7 @@ const SignInForm = ({ setIsPending, setMessage }: SignInFormProps) => {
     },
     onSuccess: async () => {
       setIsPending(false);
+      setGoogle(false);
       await queryClient.invalidateQueries({ queryKey: ["user", "me"] });
       navigate("/");
     },
@@ -62,18 +65,19 @@ const SignInForm = ({ setIsPending, setMessage }: SignInFormProps) => {
       })}
     >
       <FormInput
-        type={"email"}
-        className={errors.email ? style.errorInput : ""}
-        placeholder={errors.email ? errors.email.message : "Email"}
+        type={"text"}
+        className={errors.login ? style.errorInput : ""}
+        placeholder={errors.login ? errors.login.message : "Email or Username"}
 
-        {...register("email", {
+        {...register("login", {
           required: {
             value: true,
-            message: "Email",
+            message: "Email or Username is required",
           },
           pattern: {
-            value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-            message: "Enter valid email address",
+            value:
+              /^(?:[a-zA-Z0-9_-]{3,16}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/,
+            message: "Enter valid email address or username",
           },
         })}
       />
@@ -87,7 +91,7 @@ const SignInForm = ({ setIsPending, setMessage }: SignInFormProps) => {
             message: "Password",
           },
           pattern: {
-            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&_]{8,}$/,
+            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
             message:
               "must be at least 8 characters and contain uppercase letter",
           },
