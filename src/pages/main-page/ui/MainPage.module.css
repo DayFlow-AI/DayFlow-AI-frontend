@@ -1,27 +1,157 @@
 .mainPage{
     width: 100%;
     height: 100vh;
-    background:
-            linear-gradient(rgb(255 255 255 / 0.01) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-
-            #0d1117;
-
-    background-size:
-            48px 48px,
-            48px 48px,
-            auto,
-            auto;
+    background-color: var(--background-main-page);
     display: flex;
     flex-direction: row;
+    overflow: hidden;
 }
 .mainSection{
     width: 100%;
     color: wheat;
     text-align: center;
+
+
 }
 .greetingContainer{
     margin: 10px auto;
     width: fit-content;
     height: fit-content;
+
+}
+.addTaskSvg{
+    width: 20px;
+    height: 20px;
+}
+
+.contextMenu li{
+    border-radius: 10px;
+    width: 100px;
+    transition: 0.1s;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+.contextMenu li:hover{
+    background-color: rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.modal{
+    min-width: 230px;
+    max-width: 400px;
+    z-index: 2;
+    position: fixed;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #1d1e23;
+    border: 1px solid var(--background-main-page);
+    color: var(--main-page-text-color);
+
+}
+.modalHeader{
+    text-align: center;
+    cursor: pointer;
+    width: 80%;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+.modalHeaderInput{
+    overflow: hidden;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--main-page-text-color);
+    text-align: center;
+    width: 83%;
+
+}
+.modalHeaderInput:focus{
+    outline: none;
+}
+.modalUpperSection{
+    width: 100%;
+    height: 40px;
+    max-height: 80px;
+    display: flex;
+    position: relative;
+}
+.modalLowerSection{
+    padding: 5px;
+}
+.modalUpperSection h2{
+    width: 84%;
+}
+.modalCloseBtn{
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    border-radius: 50%;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--main-page-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.modal form{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.modalInput{
+    border-radius: 10px;
+    padding: 5px;
+    margin: 10px;
+    width: 200px;
+    min-width: 200px;
+    min-height: 60px;
+    height: 60px;
+    max-height: 180px;
+    max-width: 380px;
+    background-color: var(--background-main-page);
+    border: var(--border-color);
+    color: var(--main-page-text-color);
+
+}
+.modalInput:focus{
+    outline: 1px solid var(--border-color);
+}
+.modalSelect{
+    height: 30px;
+    width: 80%;
+    text-align: center;
+    border-radius: 10px;
+    background-color: var(--background-main-page);
+    border: 1px solid var(--border-color);
+    color: var(--main-page-text-color);
+}
+.modalSendButton{
+    width: 80%;
+    height: 30px;
+    border-radius: 10px;
+    background-color: var(--background-main-page);
+    border: 1px solid var(--border-color);
+    color: var(--main-page-text-color);
+    cursor: pointer;
+}
+.fallback{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    right: 0;
+    height: 100vh;
+    backdrop-filter: blur(5px);
 }

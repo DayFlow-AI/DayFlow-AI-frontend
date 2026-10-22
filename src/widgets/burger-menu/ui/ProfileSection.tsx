@@ -12,6 +12,7 @@ import type ProfileSectionProps from "@/widgets/burger-menu/model/profileSection
 import type ChangePasswordResponse from "@/widgets/burger-menu/model/changePasswordResponse.ts";
 import type ChangePasswordError from "@/widgets/burger-menu/model/changePasswordError.ts";
 import type { AxiosError } from "axios";
+import logOut from "@/widgets/burger-menu/api/logOut.ts";
 
 const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
   const [change, setChange] = useState(false);
@@ -49,6 +50,16 @@ const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
       setChange(false);
     },
   });
+  const logOutUser = useMutation({
+    mutationKey: ["logout"],
+    mutationFn: logOut,
+    onSuccess: () => {
+      window.location.reload();
+    },
+    onError: (Error) => {
+      setMessage(Error.message);
+    },
+  });
 
   const sendForm = async (data: FormState) => {
     await mutateAsync(data);
@@ -66,6 +77,14 @@ const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
     >
       <h2>{username}</h2>
       <h2>{email}</h2>
+      <div className={style.profileSectionLogOutButtonContainer}>
+        <button
+          className={style.profileSectionLogOutButton}
+          onClick={() => logOutUser.mutateAsync()}
+        >
+          log out
+        </button>
+      </div>
       <AnimatePresence mode={"popLayout"}>
         {!isGoogle && !change && (
           <motion.button

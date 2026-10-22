@@ -13,8 +13,12 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://172.30.88.250:8000",
+        target: "http://172.30.89.110:8000",
         changeOrigin: true,
+      },
+      "/ws": {
+        target: "http://172.30.89.110:8000",
+        ws: true,
       },
     },
   },

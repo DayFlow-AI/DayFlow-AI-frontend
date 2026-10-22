@@ -10,7 +10,6 @@ const BurgerMenu = () => {
   const [show, setShow] = useState(false);
   const [profile, setProfile] = useState<boolean>(false);
   const [message, setMessage] = useState<string | undefined>("");
-  console.log("burgerMenu");
 
   useEffect(() => {
     let msg: any;
