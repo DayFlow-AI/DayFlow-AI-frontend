@@ -17,7 +17,10 @@
     margin: 10px auto;
     width: fit-content;
     height: fit-content;
-
+    color: wheat;
+}
+.greetingContent span{
+    color: wheat;
 }
 .addTaskSvg{
     width: 20px;

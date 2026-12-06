@@ -11,6 +11,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import AnimatedTitle from "@/shared/ui/animated-title";
 import { useUserDataStore } from "@/shared/api";
 import { GoogleSvg } from "@/shared/ui/svg";
+import AuthTabs from "@/pages/auth-page/ui/AuthTabs.tsx";
+import googleLogin from "@/pages/auth-page/api/googleLogin.ts";
 
 const AuthPage = () => {
   const [mode, setMode] = useState<boolean>(false);
@@ -21,6 +23,7 @@ const AuthPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
   useEffect(() => {
     let msg: any;
     if (message) {
@@ -33,16 +36,6 @@ const AuthPage = () => {
     };
   }, [message]);
 
-  const googleLogin = () => {
-    const params = new URLSearchParams();
-    params.append("client_id", import.meta.env.VITE_CLIENT_ID);
-    params.append("scope", "openid email profile");
-    params.append("redirect_uri", import.meta.env.VITE_REDIRECT_URI);
-    params.append("response_type", "code");
-    params.append("access_type", "offline");
-    params.append("prompt", "consent");
-    window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
-  };
   useEffect(() => {
     if (!poolStatus) return;
     setGoogle(true);
@@ -93,13 +86,7 @@ const AuthPage = () => {
             <div className={style.siteNameContainer}>
               <AnimatedTitle />
             </div>
-            <div className={style.formTabsBackground}>
-              <div
-                className={!mode ? style.sliderSignIn : style.sliderSignUp}
-              ></div>
-              <button onClick={() => setMode((prev) => !prev)}>sign in</button>
-              <button onClick={() => setMode((prev) => !prev)}>sign up</button>
-            </div>
+            <AuthTabs mode={mode} setMode={setMode} />
           </section>
           <section className={style.LowerSection}>
             <AnimatePresence>

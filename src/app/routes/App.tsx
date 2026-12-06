@@ -25,17 +25,19 @@ function App() {
   }
 
   return (
-    <Routes>
-      <Route
-        element={
-          <ProtectedRouter username={data?.username} email={data?.email} />
-        }
-      >
-        <Route path={"/"} element={<MainPage />} />
-      </Route>
-      <Route path={"/auth"} element={<AuthPage />} />
-      <Route path={"/auth/google"} element={<AuthPage />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route
+          element={
+            <ProtectedRouter username={data?.username} email={data?.email} />
+          }
+        >
+          <Route path={"/"} element={<MainPage />} />
+        </Route>
+        <Route path={"/auth"} element={<AuthPage />} />
+        <Route path={"/auth/google"} element={<AuthPage />} />
+      </Routes>
+    </>
   );
 }
 

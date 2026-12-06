@@ -14,7 +14,7 @@ import type ChangePasswordError from "@/widgets/burger-menu/model/changePassword
 import type { AxiosError } from "axios";
 import logOut from "@/widgets/burger-menu/api/logOut.ts";
 
-const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
+const ProfileSection = ({ setMessage, ref }: ProfileSectionProps) => {
   const [change, setChange] = useState(false);
   const queryClinet = useQueryClient();
   const { username, email, isGoogle } = useUserDataStore(
@@ -24,6 +24,7 @@ const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
       isGoogle: state.isGoogleAuthorized,
     })),
   );
+
   const {
     register,
     reset,
@@ -50,6 +51,7 @@ const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
       setChange(false);
     },
   });
+
   const logOutUser = useMutation({
     mutationKey: ["logout"],
     mutationFn: logOut,
@@ -64,8 +66,10 @@ const ProfileSection = ({ setMessage }: ProfileSectionProps) => {
   const sendForm = async (data: FormState) => {
     await mutateAsync(data);
   };
+
   return (
     <motion.div
+      ref={ref}
       initial={{ translateY: 350, scale: 0 }}
       animate={{ translateY: 1, scale: 1 }}
       exit={{ translateY: 350, scale: 0 }}

@@ -1,16 +1,16 @@
-import { NavLink } from "react-router";
 import style from "./BurgerMenu.module.css";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import ProfileSection from "@/widgets/burger-menu/ui/ProfileSection.tsx";
-import { BurgerCloseSvg, BurgerOpenSvg, ProfileSvg } from "@/shared/ui/svg";
+import { BurgerOpenSvg } from "@/shared/ui/svg";
 import Message from "@/shared/ui/message";
+import type BurgerMenuProps from "@/widgets/burger-menu/model/BurgerMenuProps.ts";
+import ActiveBurgerMenu from "@/widgets/burger-menu/ui/ActiveBurgerMenu/ActiveBurgerMenu.tsx";
 
-const BurgerMenu = () => {
+const BurgerMenu = ({ chats }: BurgerMenuProps) => {
   const [show, setShow] = useState(false);
   const [profile, setProfile] = useState<boolean>(false);
+  const [isAdd, setIsAdd] = useState<boolean>(false);
   const [message, setMessage] = useState<string | undefined>("");
-
   useEffect(() => {
     let msg: any;
     if (message) {
@@ -33,47 +33,15 @@ const BurgerMenu = () => {
                 <Message message={message} />
               </AnimatePresence>
             )}
-            <motion.section
-              key={"activeBurgerMenu"}
-              initial={{ x: -400 }}
-              animate={{ x: 0 }}
-              exit={{ x: -400 }}
-              transition={{ duration: 0.25, type: "spring", bounce: 0.3 }}
-              className={style.burgerMenuActive}
-            >
-              <ul className={style.burgerMenuList}>
-                <button
-                  className={style.burgerMenuCloseButton}
-                  onClick={() => {
-                    setShow(false);
-                    setProfile(false);
-                  }}
-                >
-                  <BurgerCloseSvg className={style.burgerMenuCloseButtonSVG} />
-                </button>
-                <li className={style.burgerMenuItem}>
-                  <NavLink className={style.burgerMenuLink} to={"#"}>
-                    Main
-                  </NavLink>
-                </li>
-              </ul>
-              <AnimatePresence mode={"wait"}>
-                {profile && <ProfileSection setMessage={setMessage} />}
-              </AnimatePresence>
-              <div className={style.profileButton}>
-                <ProfileSvg className={style.profileSVG} />
-                <button
-                  onClick={() => setProfile((prev) => !prev)}
-                  className={style.profileOpenButton}
-                >
-                  Profile
-                </button>
-              </div>
-            </motion.section>
-            <motion.div
-              transition={{ duration: 0.25 }}
-              className={style.fallBack}
-            ></motion.div>
+            <ActiveBurgerMenu
+              setIsAdd={setIsAdd}
+              setShow={setShow}
+              setProfile={setProfile}
+              isAdd={isAdd}
+              profile={profile}
+              chats={chats}
+              setMessage={setMessage}
+            />
           </>
         ) : (
           <motion.button

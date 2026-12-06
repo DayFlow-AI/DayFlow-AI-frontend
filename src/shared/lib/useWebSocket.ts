@@ -5,7 +5,7 @@ interface state {
   isSocketOpen: boolean;
 }
 interface action {
-  setSocket: (socket: WebSocket) => void;
+  setSocket: (socket: WebSocket | null) => void;
   setIsSocketOpen: (isOpen: boolean) => void;
 }
 
@@ -15,6 +15,6 @@ const useWebSocket = create<IWebSocket>()((set) => ({
   socket: null,
   isSocketOpen: false,
   setIsSocketOpen: (isOpen: boolean) => set({ isSocketOpen: isOpen }),
-  setSocket: (socket: WebSocket) => set({ socket: socket }),
+  setSocket: (socket: WebSocket | null) => set({ socket: socket }),
 }));
 export default useWebSocket;

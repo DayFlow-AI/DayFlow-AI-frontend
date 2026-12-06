@@ -7,17 +7,18 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   server: {
+    allowedHosts: ["dayflow.kirirpy.tech"],
     proxy: {
       "/api": {
-        target: "http://172.30.89.110:8000",
+        target: "https://api.kirirpy.tech",
         changeOrigin: true,
       },
       "/ws": {
-        target: "http://172.30.89.110:8000",
+        target: "https://api.kirirpy.tech",
         ws: true,
       },
     },
